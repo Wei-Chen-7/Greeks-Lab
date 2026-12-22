@@ -54,3 +54,8 @@ input[type='number'] {
 ::selection {
   background: var(--color-accent-dim);
 }
+
+/* Let long axis labels (-2.85e-4) use the card's padding instead of being cut off. */
+.recharts-surface {
+  overflow: visible;
+}

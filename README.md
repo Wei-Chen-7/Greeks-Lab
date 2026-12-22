@@ -63,7 +63,8 @@ r=5%` call (`10.4506`) and put (`5.5735`), put–call parity, and the
   the even grid (low vol near expiry).
 - **`components/`** — `Controls` (sliders + toggles), `GreekChart` (reusable,
   memoized card), `LinePlot` (the Recharts plot, loaded as a separate chunk; animation
-  off for instant redraws), `ReadoutPanel`, `ChartGrid`, plus small `SliderRow` / `Segmented` primitives.
+  off for instant redraws), `ReadoutPanel`, `ChartGrid`, plus small
+  `SliderRow` / `Segmented` primitives.
 - **`App.tsx`** — holds parameter state and memoizes the heavy compute so dragging
   stays smooth.
 
