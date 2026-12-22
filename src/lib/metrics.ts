@@ -28,7 +28,8 @@ export interface AxisMeta {
 }
 
 export const AXES: readonly AxisMeta[] = [
-  { key: 'S', label: 'Spot price', short: 'Spot', format: (v) => v.toFixed(0) },
+  // Three significant digits, so a low strike's axis reads 0.8, 1.3, ... and not 1, 1, ...
+  { key: 'S', label: 'Spot price', short: 'Spot', format: (v) => String(Number(v.toPrecision(3))) },
   { key: 'sigma', label: 'Volatility', short: 'Vol', format: (v) => `${(v * 100).toFixed(0)}%` },
   { key: 'T', label: 'Time to expiry', short: 'Time', format: (v) => `${v.toFixed(2)}y` },
 ] as const

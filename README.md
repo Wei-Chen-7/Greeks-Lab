@@ -22,8 +22,9 @@ rho) reshape in real time. Built for building intuition about how the Greeks mov
 ```bash
 npm install
 npm run dev        # start the dev server (http://localhost:5173)
-npm test           # run the math unit tests
+npm test           # run the unit tests
 npm run build      # type-check + production build
+npm run preview    # serve that build (http://localhost:4173/Greeks-Lab/)
 npm run lint       # oxlint
 ```
 
@@ -57,10 +58,12 @@ r=5%` call (`10.4506`) and put (`5.5735`), put–call parity, and the
 - **`lib/metrics.ts`** — display metadata (labels, precision) and axis definitions,
   shared by every component.
 - **`lib/series.ts`** — sweeps the chosen x-axis variable across a sensible range
-  (~200 points) and computes every metric at each point. One sweep feeds all charts.
+  (200 points) and computes every metric at each point. One sweep feeds all charts.
+  A spot sweep adds points around a strike when its gamma/vega spike is too narrow for
+  the even grid (low vol near expiry).
 - **`components/`** — `Controls` (sliders + toggles), `GreekChart` (reusable,
-  memoized, animation off for instant redraws), `ReadoutPanel`, `ChartGrid`,
-  plus small `SliderRow` / `Segmented` primitives.
+  memoized card), `LinePlot` (the Recharts plot, loaded as a separate chunk; animation
+  off for instant redraws), `ReadoutPanel`, `ChartGrid`, plus small `SliderRow` / `Segmented` primitives.
 - **`App.tsx`** — holds parameter state and memoizes the heavy compute so dragging
   stays smooth.
 

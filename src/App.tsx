@@ -74,7 +74,7 @@ function App() {
           </span>
         </div>
         <span className="font-mono text-xs text-term-faint">
-          {positionLabel} · vs {meta.label} · {POINTS} pts
+          {positionLabel} · vs {meta.label} · {series.length} pts
         </span>
       </header>
 
